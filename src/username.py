@@ -1,3 +1,11 @@
+
+
+
+
+
+
+
+import time
 import requests
 
 PLATFORMS = {
@@ -6,32 +14,60 @@ PLATFORMS = {
     "GitLab": "https://gitlab.com/{}",
 }
 
+HEADERS = {
+    "User-Agent": "OSINT-X/2.0"
+}
+
 
 def check_username(username):
-    print(f"\n[*] Checking public profiles for: {username}\n")
+    print("\n╭──────────────────────────────────────────────╮")
+    print("│           USERNAME RESEARCH                  │")
+    print("╰──────────────────────────────────────────────╯")
+    print(f"\n[+] Target : {username}")
+    print(f"[+] Sites  : {len(PLATFORMS)}")
+    print()
+
+    found = 0
+    checked = 0
 
     for platform, url in PLATFORMS.items():
         target = url.format(username)
+        checked += 1
+
+        print(f"[*] Checking {platform}...", end=" ", flush=True)
+
+        start = time.perf_counter()
 
         try:
             response = requests.get(
                 target,
                 timeout=5,
-                headers={"User-Agent": "OSINT-X/1.0"}
+                headers=HEADERS,
+                allow_redirects=True
             )
 
+            elapsed = time.perf_counter() - start
+
             if response.status_code == 200:
-                print(f"[+] {platform}: FOUND")
-                print(f"    {target}")
+                print(f"FOUND  ({elapsed:.2f}s)")
+                print(f"    └─ {target}")
+                found += 1
 
             elif response.status_code == 404:
-                print(f"[-] {platform}: Not found")
+                print(f"NOT FOUND  ({elapsed:.2f}s)")
 
             else:
-                print(f"[?] {platform}: HTTP {response.status_code}")
+                print(f"HTTP {response.status_code}  ({elapsed:.2f}s)")
 
-        except requests.RequestException:
-            print(f"[!] {platform}: Request failed")
+        except requests.RequestException as error:
+            elapsed = time.perf_counter() - start
+            print(f"FAILED  ({elapsed:.2f}s)")
+            print(f"    └─ {error.__class__.__name__}")
+
+    print("\n──────────────────────────────────────────────")
+    print(f"[✓] Checked : {checked}")
+    print(f"[+] Found   : {found}")
+    print("──────────────────────────────────────────────")
 
 
 if __name__ == "__main__":
