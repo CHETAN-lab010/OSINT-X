@@ -1,35 +1,31 @@
-# 🕵️ OSINT-X
+# ⚡ OSINT-X
 
-> Open-source intelligence toolkit for ethical research, investigation & learning.
+> Open-source intelligence toolkit — clean, modular and built for research.
 
-## ⚡ Features
+<div align="center">
 
-- 🔎 Username & public profile research
-- 🌐 Domain & website intelligence
-- 📊 Information organization
-- 🤖 Research automation
-- 🧩 Modular tools
+**🕵️ RESEARCH • 🔎 ANALYSIS • 🧠 INTELLIGENCE**
 
-## 🎯 Purpose
-
-OSINT-X is built for **legal research, cybersecurity learning,
-CTFs and authorized investigations**.
-
-## 🛠️ Tech
-
-`Python` • `APIs` • `Automation` • `OSINT`
-
-## 🚧 Status
-
-**Active Development**
-
-More modules coming soon...
+</div>
 
 ---
 
-### ⚠️ Disclaimer
+## ✨ Features
 
-This project is intended for educational and authorized
-security research only. Respect privacy and applicable laws.
+- 🔎 Structured research workflow
+- 🧩 Modular project design
+- ⚡ Lightweight & fast
+- 📱 Termux-friendly
+- 🛠️ Easy to extend
+- 🎨 Clean terminal experience
 
-**Built by ChetanHex ⚡**
+## 🧰 Tech Stack
+
+`Python` `Termux` `Git` `GitHub`
+
+## 🚀 Installation
+
+```bash
+git clone https://github.com/CHETAN-lab010/OSINT-X.git
+cd OSINT-X
+
