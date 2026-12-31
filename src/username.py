@@ -89,21 +89,36 @@ if __name__ == "__main__":
         print("[!] Username required.")
 
 
-def whois_lookup(domain):
+def _whois_query(server, domain):
     import socket as sk
+    sock = sk.socket(sk.AF_INET, sk.SOCK_STREAM)
+    sock.settimeout(5)
+    sock.connect((server, 43))
+    sock.send((domain + "\r\n").encode())
+    data = b""
+    while True:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        data += chunk
+    sock.close()
+    return data.decode(errors="ignore")
+
+
+def whois_lookup(domain):
     try:
-        sock = sk.socket(sk.AF_INET, sk.SOCK_STREAM)
-        sock.settimeout(5)
-        sock.connect(("whois.iana.org", 43))
-        sock.send((domain + "\r\n").encode())
-        data = b""
-        while True:
-            chunk = sock.recv(4096)
-            if not chunk:
+        result = _whois_query("whois.iana.org", domain)
+        print(result)
+
+        refer = None
+        for line in result.splitlines():
+            if line.lower().startswith("refer:"):
+                refer = line.split(":", 1)[1].strip()
                 break
-            data += chunk
-        sock.close()
-        print(data.decode(errors="ignore"))
+
+        if refer:
+            print(f"\n--- Details from {refer} ---\n")
+            print(_whois_query(refer, domain))
     except Exception as error:
         print(f"[!] WHOIS failed: {error.__class__.__name__}")
 
