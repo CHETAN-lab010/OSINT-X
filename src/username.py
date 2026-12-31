@@ -11,7 +11,7 @@ import requests
 PLATFORMS = {
     "GitHub": "https://github.com/{}",
     "Reddit": "https://www.reddit.com/user/{}/",
-    "GitLab": "https://gitlab.com/{}",
+    "GitLab": "https://gitlab.com/api/v4/users?username={}",
 }
 
 HEADERS = {
@@ -48,7 +48,17 @@ def check_username(username):
 
             elapsed = time.perf_counter() - start
 
-            if response.status_code == 200:
+            if platform == "GitLab":
+                target = f"https://gitlab.com/{username}"
+
+            if platform == "Reddit" and response.status_code == 200:
+                print(f"UNVERIFIED  ({elapsed:.2f}s)")
+                print(f"    check manually: {target}")
+
+            elif platform == "GitLab" and response.status_code == 200 and not response.json():
+                print(f"NOT FOUND  ({elapsed:.2f}s)")
+
+            elif response.status_code == 200:
                 print(f"FOUND  ({elapsed:.2f}s)")
                 print(f"    └─ {target}")
                 found += 1
