@@ -1,6 +1,12 @@
 # OSINT-X
 Ethical OSINT toolkit (Python)
 
+## Features
+- Username check: GitHub, GitLab, Reddit (manual verify)
+- Domain lookup: IP aur website status
+- Research notes
+- System information
+
 ## Install (Termux)
 ```bash
 pkg install python git
