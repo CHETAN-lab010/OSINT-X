@@ -87,3 +87,63 @@ if __name__ == "__main__":
         check_username(name)
     else:
         print("[!] Username required.")
+
+
+def whois_lookup(domain):
+    import socket as sk
+    try:
+        sock = sk.socket(sk.AF_INET, sk.SOCK_STREAM)
+        sock.settimeout(5)
+        sock.connect(("whois.iana.org", 43))
+        sock.send((domain + "\r\n").encode())
+        data = b""
+        while True:
+            chunk = sock.recv(4096)
+            if not chunk:
+                break
+            data += chunk
+        sock.close()
+        print(data.decode(errors="ignore"))
+    except Exception as error:
+        print(f"[!] WHOIS failed: {error.__class__.__name__}")
+
+
+def email_format_check(email):
+    import re as rx
+    pattern = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+    if rx.match(pattern, email):
+        print(f"[/] {email} is a valid email format.")
+    else:
+        print(f"[!] {email} is NOT a valid email format.")
+
+
+def ip_info(ip):
+    try:
+        response = requests.get(f"https://ipapi.co/{ip}/json/", timeout=5, headers=HEADERS)
+        data = response.json()
+        if "error" in data:
+            print(f"[!] {data.get('reason', 'Lookup failed')}")
+            return
+        print(f"[+] IP       : {data.get('ip')}")
+        print(f"[+] City     : {data.get('city')}")
+        print(f"[+] Region   : {data.get('region')}")
+        print(f"[+] Country  : {data.get('country_name')}")
+        print(f"[+] ISP      : {data.get('org')}")
+    except requests.RequestException as error:
+        print(f"[!] Request failed: {error.__class__.__name__}")
+
+
+def hash_check(filepath, expected_hash):
+    import hashlib
+    algo = hashlib.sha256() if len(expected_hash) == 64 else hashlib.md5()
+    try:
+        with open(filepath, "rb") as file:
+            for chunk in iter(lambda: file.read(8192), b""):
+                algo.update(chunk)
+        actual = algo.hexdigest()
+        if actual.lower() == expected_hash.lower():
+            print(f"[/] Match. Hash: {actual}")
+        else:
+            print(f"[!] No match.\n    Expected: {expected_hash}\n    Actual  : {actual}")
+    except FileNotFoundError:
+        print("[!] File not found.")

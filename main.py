@@ -5,7 +5,7 @@ import socket
 import requests
 from datetime import datetime
 
-from src.username import check_username
+from src.username import check_username, whois_lookup, email_format_check, ip_info, hash_check
 
 
 def clear():
@@ -31,6 +31,10 @@ def show_menu():
     print("[3] Information Organizer")
     print("[4] System Information")
     print("[5] About OSINT-X")
+    print("[6] WHOIS Lookup")
+    print("[7] Email Format Check")
+    print("[8] IP Info")
+    print("[9] File Hash Check")
     print("[0] Exit")
     print()
 
@@ -178,6 +182,31 @@ def main():
 
         elif choice == "5":
             about()
+            pause()
+
+        elif choice == "6":
+            domain = input("Enter domain: ").strip()
+            if domain:
+                whois_lookup(domain)
+            pause()
+
+        elif choice == "7":
+            email = input("Enter email: ").strip()
+            if email:
+                email_format_check(email)
+            pause()
+
+        elif choice == "8":
+            ip = input("Enter IP: ").strip()
+            if ip:
+                ip_info(ip)
+            pause()
+
+        elif choice == "9":
+            path = input("Enter file path: ").strip()
+            expected = input("Enter expected hash: ").strip()
+            if path and expected:
+                hash_check(path, expected)
             pause()
 
         elif choice == "0":
