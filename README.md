@@ -1,6 +1,6 @@
 # OSINT-X
 
-![OSINT-X Screenshot](screenshot.png)
+![OSINT-X Screenshot](Screenshot_20261231-121959.jpg)
 Ethical OSINT toolkit (Python)
 
 ## Features
