@@ -6,3 +6,6 @@ __pycache__/
 venv/
 research_notes.txt
 *.backup
+__pycache__/
+*.pyc
+research_notes.txt

@@ -65,7 +65,7 @@ def domain_research():
     try:
         ip = socket.gethostbyname(domain)
         print("[+] IP Address:", ip)
-    except socket.gaierror:
+    except (socket.gaierror, UnicodeError):
         print("[!] DNS lookup failed.")
         return
 
@@ -192,4 +192,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyboardInterrupt, EOFError):
+        print("\n[+] Goodbye.")
