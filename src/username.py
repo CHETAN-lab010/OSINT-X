@@ -12,6 +12,10 @@ PLATFORMS = {
     "GitHub": "https://github.com/{}",
     "Reddit": "https://www.reddit.com/user/{}/",
     "GitLab": "https://gitlab.com/api/v4/users?username={}",
+    "Instagram": "https://www.instagram.com/{}/",
+    "X (Twitter)": "https://x.com/{}",
+    "Telegram": "https://t.me/{}",
+    "YouTube": "https://www.youtube.com/@{}",
 }
 
 HEADERS = {
